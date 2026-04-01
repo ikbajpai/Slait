@@ -1,0 +1,17 @@
+llm:
+  provider: openai             # anthropic | openai | none
+  model: gpt-4o-mini
+  temperature: 0
+  max_tokens: 4096
+  timeout_seconds: 60
+  max_retries: 3
+
+output:
+  format: terminal             # json | markdown | terminal
+  include_evidence: true
+  include_suggestions: true
+  max_suggestions: 5
+
+rubric: default                # rubric name (matches config/rubrics/<name>.yaml) or file path
+
+log_level: warning             # debug | info | warning | error

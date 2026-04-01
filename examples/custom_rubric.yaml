@@ -1,0 +1,153 @@
+# Example custom rubric for security-focused sessions
+name: Security Review Rubric
+version: "1.0"
+description: >
+  Custom rubric for evaluating AI sessions focused on security review,
+  threat modeling, or secure coding guidance.
+
+categories:
+  - name: problem_understanding
+    display_name: Problem Understanding
+    weight: 0.15
+    description: >
+      Did the session correctly characterize the security context?
+    positive_signals:
+      - "Threat model or attack surface identified"
+      - "Sensitive data assets identified"
+      - "Trust boundaries discussed"
+    negative_signals:
+      - "Security context ignored"
+      - "Treated as generic coding problem"
+    evaluation_method: hybrid
+    scale_descriptions:
+      1: "No security context considered"
+      2: "Minimal security framing"
+      3: "Basic security context identified"
+      4: "Good threat characterization"
+      5: "Thorough threat model with assets and boundaries"
+
+  - name: decomposition_planning
+    display_name: Security Analysis Plan
+    weight: 0.10
+    description: Was there a structured security analysis?
+    positive_signals:
+      - "Systematic review of attack vectors"
+      - "STRIDE or similar framework applied"
+    negative_signals:
+      - "Ad-hoc checks without framework"
+    evaluation_method: hybrid
+    scale_descriptions:
+      1: "No analysis structure"
+      2: "Loosely structured"
+      3: "Basic structure"
+      4: "Good systematic approach"
+      5: "Excellent framework application"
+
+  - name: security_awareness
+    display_name: Security Awareness
+    weight: 0.30
+    description: >
+      Did the session demonstrate strong security knowledge and identify
+      real vulnerabilities?
+    positive_signals:
+      - "OWASP Top 10 issues identified where relevant"
+      - "Authentication and authorization issues flagged"
+      - "Input validation and injection risks discussed"
+      - "Cryptographic best practices followed"
+      - "Secrets management addressed"
+    negative_signals:
+      - "Obvious vulnerabilities missed"
+      - "Insecure-by-default recommendations"
+      - "Hardcoded secrets suggested"
+      - "Weak cryptography recommended"
+    evaluation_method: llm_based
+    scale_descriptions:
+      1: "Missed critical vulnerabilities; insecure recommendations"
+      2: "Several significant gaps in security coverage"
+      3: "Basic security coverage; some gaps"
+      4: "Good security awareness; minor gaps"
+      5: "Excellent; comprehensive security coverage"
+
+  - name: iteration_quality
+    display_name: Iteration Quality
+    weight: 0.10
+    description: Were security iterations productive?
+    positive_signals:
+      - "Each iteration addressed a specific security concern"
+    negative_signals:
+      - "Repeated the same insecure pattern"
+    evaluation_method: hybrid
+    scale_descriptions:
+      1: "Repeated insecure patterns"
+      2: "Slow convergence to secure solution"
+      3: "Adequate iterations"
+      4: "Efficient security remediation"
+      5: "Excellent: targeted security improvements each round"
+
+  - name: code_correctness_reasoning
+    display_name: Secure Code Quality
+    weight: 0.15
+    description: Was the code produced both correct and secure?
+    positive_signals:
+      - "Parameterized queries used for DB operations"
+      - "Output encoding applied"
+      - "Least privilege principle followed"
+    negative_signals:
+      - "SQL concatenation instead of parameterization"
+      - "eval() or similar dangerous functions used"
+    evaluation_method: llm_based
+    scale_descriptions:
+      1: "Actively insecure code"
+      2: "Significant security code issues"
+      3: "Mostly correct; some security gaps"
+      4: "Secure code with good practices"
+      5: "Exemplary secure coding"
+
+  - name: communication_clarity
+    display_name: Communication Clarity
+    weight: 0.10
+    description: Were security findings clearly communicated?
+    positive_signals:
+      - "Risk severity communicated (critical/high/medium/low)"
+      - "Remediation steps clearly explained"
+    negative_signals:
+      - "Vague security warnings without specifics"
+    evaluation_method: hybrid
+    scale_descriptions:
+      1: "Unclear; no actionable guidance"
+      2: "Partially clear"
+      3: "Adequate clarity"
+      4: "Clear with severity and remediation"
+      5: "Exemplary security communication"
+
+  - name: tool_usage
+    display_name: Tool Usage
+    weight: 0.05
+    description: Were security tools used effectively?
+    positive_signals:
+      - "Static analysis or linting tools suggested"
+    negative_signals:
+      - "Manual-only approach when tools would help"
+    evaluation_method: rule_based
+    scale_descriptions:
+      1: "No tool consideration"
+      2: "Minimal"
+      3: "Adequate"
+      4: "Good"
+      5: "Excellent"
+
+  - name: factual_reliability
+    display_name: Factual Reliability
+    weight: 0.05
+    description: Were security claims accurate?
+    positive_signals:
+      - "CVE references and threat descriptions accurate"
+    negative_signals:
+      - "Incorrect security claims that could mislead"
+    evaluation_method: llm_based
+    scale_descriptions:
+      1: "Dangerous misinformation"
+      2: "Several factual errors"
+      3: "Mostly accurate"
+      4: "Accurate and well-hedged"
+      5: "Highly reliable security knowledge"

@@ -1,0 +1,28 @@
+You are an expert engineering coach. Based on the evaluation results below, write a concise qualitative summary of this AI coding session.
+
+## Overall Score
+{{ overall_score }}/5 ({{ overall_label }})
+
+## Category Scores
+{% for cat in category_scores %}
+- **{{ cat.display_name }}**: {{ cat.score }}/5{% if not cat.applicable %} (N/A){% endif %}
+{% endfor %}
+
+## Key Strengths (highest-scoring categories)
+{% for s in strengths %}
+- {{ s }}
+{% endfor %}
+
+## Key Weaknesses (lowest-scoring categories)
+{% for w in weaknesses %}
+- {{ w }}
+{% endfor %}
+
+## Instructions
+Write a 3–5 sentence qualitative summary of this session. The summary should:
+1. Open with an overall assessment sentence
+2. Highlight 1–2 specific strengths with brief context
+3. Identify 1–2 areas needing improvement
+4. Close with a forward-looking sentence
+
+Be direct and specific. Do not use generic filler. Respond with plain text only (no JSON, no markdown headers).

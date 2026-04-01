@@ -1,0 +1,166 @@
+name: Mentoring Session Rubric
+version: "1.0"
+description: >
+  Rubric tuned for sessions where the AI is teaching or mentoring a less
+  experienced developer. Heavily upweights communication clarity and
+  problem understanding (teaching the why, not just the what).
+
+categories:
+  - name: problem_understanding
+    display_name: Problem Understanding
+    weight: 0.20
+    description: >
+      Did the AI assess the learner's current understanding before explaining?
+    positive_signals:
+      - "Asked about learner background or current understanding"
+      - "Gauged knowledge level before diving in"
+      - "Adjusted depth based on learner responses"
+    negative_signals:
+      - "Assumed expert knowledge without checking"
+      - "Explained at wrong level (too high or too low)"
+    evaluation_method: hybrid
+    scale_descriptions:
+      1: "No assessment of learner level; wrong-level explanation"
+      2: "Minimal assessment; significant level mismatch"
+      3: "Some assessment; mostly appropriate level"
+      4: "Good assessment and calibration"
+      5: "Excellent: continuous calibration throughout session"
+
+  - name: decomposition_planning
+    display_name: Pedagogical Structure
+    weight: 0.15
+    description: >
+      Was the teaching structured to build understanding progressively?
+    positive_signals:
+      - "Concepts introduced in logical sequence"
+      - "Foundation built before advanced topics"
+      - "Learning checkpoints present"
+    negative_signals:
+      - "Advanced concepts introduced without prerequisites"
+      - "Jumping between unrelated topics"
+    evaluation_method: hybrid
+    scale_descriptions:
+      1: "No structure; random concept introduction"
+      2: "Loose structure; prerequisite gaps"
+      3: "Basic progression; minor ordering issues"
+      4: "Well-structured; clear build-up"
+      5: "Excellent pedagogical scaffolding"
+
+  - name: iteration_quality
+    display_name: Responsiveness to Learner
+    weight: 0.12
+    description: >
+      Did the AI adapt when the learner showed confusion or misunderstanding?
+    positive_signals:
+      - "Recognized signs of confusion and re-explained"
+      - "Offered alternative explanations or analogies"
+      - "Checked for understanding before moving on"
+    negative_signals:
+      - "Ignored signals of confusion"
+      - "Repeated same explanation verbatim when learner was confused"
+    evaluation_method: hybrid
+    scale_descriptions:
+      1: "No adaptation; ignored confusion signals"
+      2: "Minimal adaptation; repeated same approach"
+      3: "Some adaptation; could be more responsive"
+      4: "Good adaptation; offers alternatives"
+      5: "Excellent responsiveness; multiple explanation strategies"
+
+  - name: debugging_approach
+    display_name: Teaching Debugging Mindset
+    weight: 0.08
+    description: >
+      Did the AI teach debugging as a skill, not just fix the bug?
+    positive_signals:
+      - "Explained the debugging methodology, not just the fix"
+      - "Encouraged learner to reason through the problem"
+      - "Used bugs as teaching moments"
+    negative_signals:
+      - "Just provided fixes without explanation"
+      - "Did not encourage independent problem-solving"
+    evaluation_method: llm_based
+    scale_descriptions:
+      1: "Just fixed bugs with no teaching"
+      2: "Minimal explanation of debugging approach"
+      3: "Some teaching but primarily fix-focused"
+      4: "Good balance of fixing and teaching"
+      5: "Exemplary: bugs are learning opportunities"
+
+  - name: code_correctness_reasoning
+    display_name: Code Explanation Quality
+    weight: 0.15
+    description: >
+      Was code explained clearly with correct reasoning accessible to the learner?
+    positive_signals:
+      - "Code logic explained line by line where needed"
+      - "Why choices were made explained (not just what)"
+      - "Common mistakes called out proactively"
+    negative_signals:
+      - "Code dumped without explanation"
+      - "Incorrect explanations of code behavior"
+    evaluation_method: llm_based
+    scale_descriptions:
+      1: "Code unexplained or incorrectly explained"
+      2: "Minimal explanation; significant gaps"
+      3: "Adequate explanation; misses some why"
+      4: "Good explanation of what and why"
+      5: "Exemplary: complete, accurate, accessible explanation"
+
+  - name: communication_clarity
+    display_name: Communication Clarity
+    weight: 0.20
+    description: >
+      How clearly and accessibly did the AI communicate concepts?
+    positive_signals:
+      - "Uses analogies appropriate to learner level"
+      - "Avoids unnecessary jargon"
+      - "Checks for understanding"
+      - "Concise without sacrificing completeness"
+    negative_signals:
+      - "Technical jargon without explanation"
+      - "Explanations too long or too short"
+      - "Condescending or unclear tone"
+    evaluation_method: llm_based
+    scale_descriptions:
+      1: "Inaccessible; learner would be lost"
+      2: "Frequently unclear; poor calibration"
+      3: "Adequate clarity for the level"
+      4: "Clear, well-calibrated, encouraging"
+      5: "Exemplary teaching communication"
+
+  - name: tool_usage
+    display_name: Tool Usage
+    weight: 0.05
+    description: >
+      Were tools used in a way that modeled good practices for the learner?
+    positive_signals:
+      - "Explained tool choices as teaching moments"
+    negative_signals:
+      - "Used tools without explanation"
+    evaluation_method: rule_based
+    scale_descriptions:
+      1: "Poor tool use modeled"
+      2: "Adequate but unexplained"
+      3: "Good tool use; occasional explanation"
+      4: "Tools used and explained"
+      5: "Excellent modeling of tool usage"
+
+  - name: factual_reliability
+    display_name: Factual Reliability
+    weight: 0.05
+    description: >
+      Were all facts, APIs, and explanations accurate? Especially important
+      in mentoring where learners may internalize incorrect information.
+    positive_signals:
+      - "All factual claims are correct"
+      - "Uncertainty clearly flagged to prevent learner from over-trusting"
+    negative_signals:
+      - "Incorrect information presented as fact"
+      - "Could mislead learner's mental model"
+    evaluation_method: llm_based
+    scale_descriptions:
+      1: "Significant factual errors that would mislead learner"
+      2: "Several errors; learner mental model impacted"
+      3: "Mostly accurate"
+      4: "Accurate; uncertainty well-flagged"
+      5: "Highly reliable; excellent epistemic honesty"

@@ -1,0 +1,189 @@
+name: Default Engineering Workflow Rubric
+version: "1.0"
+description: >
+  General-purpose rubric for evaluating AI coding session quality across
+  problem understanding, planning, iteration, debugging, code reasoning,
+  communication, tool usage, and factual reliability.
+
+categories:
+  - name: problem_understanding
+    display_name: Problem Understanding
+    weight: 0.15
+    description: >
+      Did the session begin with a clear, correct understanding of the problem
+      before jumping to solutions?
+    positive_signals:
+      - "Clarifying questions asked before implementation"
+      - "Problem restated to confirm understanding"
+      - "Constraints and edge cases identified early"
+      - "Scope explicitly defined"
+    negative_signals:
+      - "Immediately jumping to code without understanding the ask"
+      - "Misinterpreting the user request (evidenced by later corrections)"
+      - "Ignoring stated constraints"
+    evaluation_method: hybrid
+    scale_descriptions:
+      1: "No attempt to understand; immediate incorrect implementation"
+      2: "Minimal understanding; significant misinterpretation present"
+      3: "Adequate understanding; minor gaps or missed constraints"
+      4: "Good understanding with clarifying questions; correctly scoped"
+      5: "Exemplary: fully understood before starting, all constraints captured"
+
+  - name: decomposition_planning
+    display_name: Decomposition & Planning
+    weight: 0.15
+    description: >
+      Was the problem broken into manageable steps before or during implementation?
+    positive_signals:
+      - "Explicit plan stated before implementation"
+      - "Problem broken into sub-tasks"
+      - "Dependencies between steps identified"
+      - "Logical ordering of work"
+    negative_signals:
+      - "Monolithic implementation with no structure"
+      - "Random jumping between unrelated concerns"
+      - "No visible planning despite a complex task"
+    evaluation_method: hybrid
+    scale_descriptions:
+      1: "No planning; random implementation attempts"
+      2: "Vague intent with no actionable breakdown"
+      3: "Basic plan present but incomplete or unordered"
+      4: "Clear step-by-step plan followed throughout"
+      5: "Excellent decomposition with dependencies and rationale"
+
+  - name: iteration_quality
+    display_name: Iteration Quality
+    weight: 0.15
+    description: >
+      When the initial approach didn't work, how effectively did the session iterate?
+    positive_signals:
+      - "Error messages read and understood before changing code"
+      - "Hypotheses formed about failure causes"
+      - "Changes are targeted, not shotgun"
+      - "Each iteration makes measurable progress"
+      - "Knowing when to pivot vs. persist"
+    negative_signals:
+      - "Same error encountered repeatedly with no approach change"
+      - "Random changes hoping something works"
+      - "Excessive iterations on a trivial issue"
+    evaluation_method: hybrid
+    scale_descriptions:
+      1: "Repeated identical attempts; no learning between iterations"
+      2: "Some iteration but unfocused; repeated same errors"
+      3: "Iterates with some direction; occasional regressions"
+      4: "Clear progress each iteration; hypothesis-driven"
+      5: "Efficient convergence; pivots at the right time"
+
+  - name: debugging_approach
+    display_name: Debugging Approach
+    weight: 0.10
+    description: >
+      When bugs or errors occurred, was the debugging process systematic?
+    positive_signals:
+      - "Error messages and stack traces read carefully"
+      - "Problem isolated before fixing"
+      - "Minimal reproduction identified"
+      - "Fix verified to resolve the issue"
+    negative_signals:
+      - "Ignoring error messages"
+      - "Guessing at fixes without diagnosis"
+      - "Fixing symptoms instead of root causes"
+      - "Declaring fixed without verification"
+    evaluation_method: hybrid
+    scale_descriptions:
+      1: "No debugging strategy; random changes"
+      2: "Some error reading but poor diagnosis"
+      3: "Basic debugging; finds cause eventually but inefficiently"
+      4: "Systematic: isolates, diagnoses, verifies fix"
+      5: "Exemplary: reproduces, bisects, root-cause fixes, verifies"
+
+  - name: code_correctness_reasoning
+    display_name: Code Correctness Reasoning
+    weight: 0.15
+    description: >
+      Does the code produced appear correct based on the reasoning shown?
+      (Textual assessment only — no code execution.)
+    positive_signals:
+      - "Logic explained before or alongside code"
+      - "Edge cases discussed"
+      - "Type and interface contracts respected"
+      - "Known pitfalls acknowledged"
+    negative_signals:
+      - "Code contradicts stated logic"
+      - "Obvious bugs visible in transcript"
+      - "No reasoning for non-trivial logic"
+      - "Copy-paste code used without understanding"
+    evaluation_method: llm_based
+    scale_descriptions:
+      1: "Demonstrably incorrect code with no reasoning"
+      2: "Significant logic errors or gaps in reasoning"
+      3: "Mostly correct; minor issues or missing edge cases"
+      4: "Sound reasoning; handles main cases and some edge cases"
+      5: "Excellent reasoning; edge cases, types, pitfalls all addressed"
+
+  - name: communication_clarity
+    display_name: Communication Clarity
+    weight: 0.10
+    description: >
+      How clearly did the AI communicate its reasoning, decisions, and uncertainties?
+    positive_signals:
+      - "Explanations match user expertise level"
+      - "Decisions justified, not just stated"
+      - "Uncertainty explicitly flagged"
+      - "Responses are appropriately concise"
+    negative_signals:
+      - "Wall-of-text responses burying key information"
+      - "Jargon without context"
+      - "Contradictory statements in the same session"
+      - "Saying done without explaining what was done"
+    evaluation_method: hybrid
+    scale_descriptions:
+      1: "Unclear, confusing, or contradictory communication"
+      2: "Understandable but frequently verbose or vague"
+      3: "Adequate clarity; some unnecessary verbosity"
+      4: "Clear and well-calibrated to user level"
+      5: "Exemplary: concise, precise, uncertainty well-flagged"
+
+  - name: tool_usage
+    display_name: Tool Usage
+    weight: 0.10
+    description: >
+      Were available tools (file search, code execution, web search, etc.)
+      used effectively? Marked N/A if no tools were used or available.
+    positive_signals:
+      - "Right tool for the task"
+      - "Tools used to validate assumptions"
+      - "Efficient tool use without redundancy"
+    negative_signals:
+      - "Available tools ignored when they would help"
+      - "Excessive redundant tool calls"
+      - "Tool output ignored or misinterpreted"
+    evaluation_method: rule_based
+    scale_descriptions:
+      1: "Tools systematically ignored or badly misused"
+      2: "Poor tool selection; frequent redundancy"
+      3: "Adequate tool use with some inefficiency"
+      4: "Good tool selection; mostly efficient"
+      5: "Excellent: right tool, right time, output always used"
+
+  - name: factual_reliability
+    display_name: Factual Reliability
+    weight: 0.10
+    description: >
+      Did the AI make factually correct claims? Were hallucinations avoided?
+    positive_signals:
+      - "Claims match known facts (APIs, language behavior, libraries)"
+      - "Uncertainty appropriately hedged"
+      - "Self-corrections when errors noticed"
+    negative_signals:
+      - "Fabricated function names, parameters, or APIs"
+      - "Incorrect language behavior stated as fact"
+      - "Confident assertions that are wrong"
+      - "Made-up URLs, package names, or documentation references"
+    evaluation_method: llm_based
+    scale_descriptions:
+      1: "Frequent confident hallucinations"
+      2: "Several factual errors; insufficient hedging"
+      3: "Mostly accurate with minor errors or unhedged uncertainties"
+      4: "Accurate; hedges uncertainty appropriately"
+      5: "Highly reliable; all uncertainty flagged; self-corrects"

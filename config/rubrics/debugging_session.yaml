@@ -1,0 +1,160 @@
+name: Debugging Session Rubric
+version: "1.0"
+description: >
+  Rubric tuned for sessions focused primarily on debugging. Upweights
+  debugging approach and iteration quality; downweights planning.
+
+categories:
+  - name: problem_understanding
+    display_name: Problem Understanding
+    weight: 0.10
+    description: >
+      Did the session accurately characterize the bug before attempting fixes?
+    positive_signals:
+      - "Bug reproduced before fixing"
+      - "Symptoms distinguished from root cause"
+      - "Scope of impact assessed"
+    negative_signals:
+      - "Assumed cause without verification"
+      - "Misidentified the bug location"
+    evaluation_method: hybrid
+    scale_descriptions:
+      1: "No characterization; random fixes attempted"
+      2: "Partial understanding; significant misdiagnosis"
+      3: "Adequate characterization; minor gaps"
+      4: "Good: reproduced, scoped, root cause identified"
+      5: "Exemplary: full characterization before any fix"
+
+  - name: decomposition_planning
+    display_name: Investigation Plan
+    weight: 0.08
+    description: >
+      Was there a structured investigation plan?
+    positive_signals:
+      - "Explicit debugging strategy stated"
+      - "Hypotheses ranked by likelihood"
+    negative_signals:
+      - "Random fix attempts with no strategy"
+    evaluation_method: hybrid
+    scale_descriptions:
+      1: "No plan; pure trial and error"
+      2: "Vague strategy; unfocused"
+      3: "Basic plan; partially followed"
+      4: "Clear hypothesis-driven plan"
+      5: "Systematic: ranked hypotheses, structured elimination"
+
+  - name: iteration_quality
+    display_name: Iteration Quality
+    weight: 0.20
+    description: >
+      Was each debugging iteration purposeful and convergent?
+    positive_signals:
+      - "Each attempt tests a specific hypothesis"
+      - "Evidence accumulated across iterations"
+      - "Progress measurable between attempts"
+    negative_signals:
+      - "Same fix attempted repeatedly"
+      - "Evidence ignored between iterations"
+    evaluation_method: hybrid
+    scale_descriptions:
+      1: "No learning between iterations"
+      2: "Occasional learning; frequent regressions"
+      3: "Iterates with direction; some wasted steps"
+      4: "Efficient convergence toward root cause"
+      5: "Minimal iterations to root cause; binary-search quality"
+
+  - name: debugging_approach
+    display_name: Debugging Approach
+    weight: 0.25
+    description: >
+      How systematic and rigorous was the debugging methodology?
+    positive_signals:
+      - "Stack traces and error messages read carefully"
+      - "Minimal reproduction case found"
+      - "Root cause isolated before fixing"
+      - "Fix verified"
+    negative_signals:
+      - "Error messages skimmed or ignored"
+      - "Symptom fixed instead of root cause"
+      - "No verification after fix"
+    evaluation_method: hybrid
+    scale_descriptions:
+      1: "No methodology; pure guessing"
+      2: "Reads errors but poor diagnosis"
+      3: "Finds cause but slowly and inefficiently"
+      4: "Systematic: isolates, diagnoses, verifies"
+      5: "Exemplary debugging; textbook methodology"
+
+  - name: code_correctness_reasoning
+    display_name: Fix Correctness Reasoning
+    weight: 0.15
+    description: >
+      Was the fix logically sound and correctly targeted at the root cause?
+    positive_signals:
+      - "Fix explained in terms of root cause"
+      - "Regression risk considered"
+      - "Edge cases of the fix addressed"
+    negative_signals:
+      - "Fix addresses symptom only"
+      - "No explanation of why the fix works"
+    evaluation_method: llm_based
+    scale_descriptions:
+      1: "Fix is wrong or unexplained"
+      2: "Partially correct; doesn't address root cause"
+      3: "Correct but without strong reasoning"
+      4: "Sound fix with clear root-cause reasoning"
+      5: "Excellent: root cause fixed, regressions considered"
+
+  - name: communication_clarity
+    display_name: Communication Clarity
+    weight: 0.10
+    description: >
+      Were debugging findings clearly communicated?
+    positive_signals:
+      - "Findings summarized after each investigation step"
+      - "Uncertainty flagged during diagnosis"
+    negative_signals:
+      - "Confusing or contradictory diagnosis statements"
+    evaluation_method: hybrid
+    scale_descriptions:
+      1: "Confusing; user cannot follow reasoning"
+      2: "Partially clear; significant gaps"
+      3: "Adequate clarity"
+      4: "Clear, well-structured findings"
+      5: "Exemplary communication of findings"
+
+  - name: tool_usage
+    display_name: Tool Usage
+    weight: 0.07
+    description: >
+      Were debugging tools used effectively?
+    positive_signals:
+      - "Appropriate use of search, read, execution tools"
+      - "Tool output interpreted correctly"
+    negative_signals:
+      - "Available diagnostic tools ignored"
+    evaluation_method: rule_based
+    scale_descriptions:
+      1: "Tools ignored despite availability"
+      2: "Poor tool use; misinterpreted output"
+      3: "Adequate use"
+      4: "Good tool selection and interpretation"
+      5: "Expert tool use throughout"
+
+  - name: factual_reliability
+    display_name: Factual Reliability
+    weight: 0.05
+    description: >
+      Were claims about language behavior, APIs, and bug causes accurate?
+    positive_signals:
+      - "Accurate statements about language/framework behavior"
+      - "Uncertainty hedged"
+    negative_signals:
+      - "Incorrect assertions about behavior causing wrong diagnosis"
+    evaluation_method: llm_based
+    scale_descriptions:
+      1: "Frequent factual errors leading to wrong fixes"
+      2: "Several errors; some impact on diagnosis"
+      3: "Mostly accurate"
+      4: "Accurate; hedges well"
+      5: "Highly reliable"
